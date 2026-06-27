@@ -1,0 +1,386 @@
+{
+  "src\\index.ts::security": {
+    "hash": "a3498dd925fe8d74fe81994d250620a4676b09672e6a09f1be18d95bad159b31",
+    "result": {
+      "cumple": true,
+      "detalles": "No se detectaron fugas de secretos, inyecciones, fallos lógicos o validaciones de entradas insuficientes en el código proporcionado.",
+      "sugerencia": ""
+    }
+  },
+  "src\\index.ts::performance": {
+    "hash": "a3498dd925fe8d74fe81994d250620a4676b09672e6a09f1be18d95bad159b31",
+    "result": {
+      "cumple": false,
+      "detalles": "Se detectan operaciones bloqueantes en rutas críticas como la lectura de archivos y la ejecución de comandos externos. Además, hay bucles costosos al escanear archivos y ejecutar auditorías para múltiples dimensiones.",
+      "sugerencia": "Reemplaza las operaciones síncronas con asíncronas donde sea posible. Optimiza los bucles para reducir su complejidad y considera la paralelización de tareas cuando no dependan entre sí."
+    }
+  },
+  "src\\index.ts::smells": {
+    "hash": "a3498dd925fe8d74fe81994d250620a4676b09672e6a09f1be18d95bad159b31",
+    "result": {
+      "cumple": false,
+      "detalles": "La función 'resolveGpuPreference' tiene una complejidad cognitiva alta debido a la lógica de carga y guardado de configuración, verificación de GPU y manejo de errores. Además, la nomenclatura de algunas variables es poco clara, como 'letterWidth', 'mascotWidth', 'totalHeight', etc.",
+      "sugerencia": "Refactorizar la función 'resolveGpuPreference' en varias funciones más pequeñas y desacopladas para mejorar su legibilidad. Utilizar nombres de variables más descriptivos."
+    }
+  },
+  "src\\ui\\theme.ts::smells": {
+    "hash": "9cfc97b5e5e3743a0ac2153f79abd9941ea9e732452097a36ec78803c0c5bb74",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no presenta code smells, nomenclatura poco clara, funciones largas o con demasiadas responsabilidades, duplicación, acoplamiento excesivo ni violaciones de principios SOLID. No se encontraron comentarios estilo 'TODO' o 'FIXME'.",
+      "sugerencia": ""
+    }
+  },
+  "src\\ui\\theme.ts::security": {
+    "hash": "9cfc97b5e5e3743a0ac2153f79abd9941ea9e732452097a36ec78803c0c5bb74",
+    "result": {
+      "cumple": true,
+      "detalles": "No se detectaron secretos o credenciales hardcodeadas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\ui\\theme.ts::performance": {
+    "hash": "9cfc97b5e5e3743a0ac2153f79abd9941ea9e732452097a36ec78803c0c5bb74",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no contiene operaciones bloqueantes, algoritmos ineficientes, fugas de recursos ni oportunidades de paralelización o caché no aprovechadas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\ui\\report.ts::smells": {
+    "hash": "47c336334671cae912a70abb5878d758bc328105b8e0c75fd7ee4d6100ed090f",
+    "result": {
+      "cumple": false,
+      "detalles": "La función renderReport tiene una complejidad cognitiva alta debido a su lógica de procesamiento y presentación. La función maneja múltiples estados (OK, Fallo, Error) y realiza operaciones condicionales dentro del bucle for.",
+      "sugerencia": "Divida la función en funciones más pequeñas y específicas para mejorar la legibilidad y el mantenimiento. Por ejemplo, se pueden crear funciones separadas para manejar la presentación de resultados OK, Fallo y Error."
+    }
+  },
+  "src\\ui\\report.ts::security": {
+    "hash": "47c336334671cae912a70abb5878d758bc328105b8e0c75fd7ee4d6100ed090f",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no contiene secretos o credenciales hardcodeadas, vulnerabilidades de inyección ni validación de entradas insuficiente.",
+      "sugerencia": ""
+    }
+  },
+  "src\\ui\\report.ts::performance": {
+    "hash": "47c336334671cae912a70abb5878d758bc328105b8e0c75fd7ee4d6100ed090f",
+    "result": {
+      "cumple": false,
+      "detalles": "El código realiza operaciones de I/O síncronas a través del uso de la clase Table y boxen, lo que puede bloquear el hilo principal durante su ejecución. Además, hay un bucle for que itera sobre todos los análisis, lo cual puede ser costoso si el número de archivos es grande.",
+      "sugerencia": "Reemplaza las operaciones de I/O síncronas por asincrónicas y considera paralelizar el procesamiento de los análisis utilizando herramientas como Promise.all o async/await. También, optimiza el bucle for para reducir su complejidad si es posible."
+    }
+  },
+  "src\\ui\\progress.ts::smells": {
+    "hash": "3960824d9bbad4beb4a278e111a507c3c43b1d403f4bd30122ff3a58ba2a2f56",
+    "result": {
+      "cumple": true,
+      "detalles": "El código cumple con las mejores prácticas de mantenibilidad y principios SOLID. No se detectaron code smells, funciones largas o con demasiadas responsabilidades, duplicación, acoplamiento excesivo ni violaciones de SRP/OCP/LSP/ISP/DIP.",
+      "sugerencia": ""
+    }
+  },
+  "src\\ui\\progress.ts::security": {
+    "hash": "3960824d9bbad4beb4a278e111a507c3c43b1d403f4bd30122ff3a58ba2a2f56",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no contiene secretos hardcodeados ni vulnerabilidades de inyección. La validación de entradas es insuficiente, ya que la función `createProgressBar` no realiza ninguna validación del parámetro `label`. Además, hay un fallo lógico en la función `iconFor`, donde se divide por cero si `total` es 0.",
+      "sugerencia": "Añade validaciones de entrada para el parámetro `label` y maneja el caso donde `total` es 0 en la función `iconFor`."
+    }
+  },
+  "src\\ui\\progress.ts::performance": {
+    "hash": "3960824d9bbad4beb4a278e111a507c3c43b1d403f4bd30122ff3a58ba2a2f56",
+    "result": {
+      "cumple": true,
+      "detalles": "El código no contiene operaciones bloqueantes en rutas críticas, algoritmos ineficientes, fugas o mal manejo de recursos ni oportunidades de paralelización o caché no aprovechadas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\ui\\mascot.ts::smells": {
+    "hash": "6d66713d32a83727162161656dba1b47e4e961ba46603112732557344f58a978",
+    "result": {
+      "cumple": false,
+      "detalles": "La función buildMascotRows tiene una complejidad cognitiva alta debido a la lógica de construcción de filas para diferentes expresiones. La nomenclatura es clara, pero las funciones son largas y tienen múltiples responsabilidades.",
+      "sugerencia": "Divide la función buildMascotRows en varias funciones más pequeñas y específicas. Considera extraer la lógica de construcción de filas a una función separada."
+    }
+  },
+  "src\\ui\\mascot.ts::security": {
+    "hash": "6d66713d32a83727162161656dba1b47e4e961ba46603112732557344f58a978",
+    "result": {
+      "cumple": true,
+      "detalles": "No se detectaron fugas de secretos, credenciales hardcodeadas, vulnerabilidades de inyección ni fallos lógicos que comprometan la integridad o confidencialidad de los datos en el archivo.",
+      "sugerencia": ""
+    }
+  },
+  "src\\ui\\mascot.ts::performance": {
+    "hash": "6d66713d32a83727162161656dba1b47e4e961ba46603112732557344f58a978",
+    "result": {
+      "cumple": true,
+      "detalles": "El código no contiene operaciones bloqueantes, algoritmos ineficientes, fugas de recursos ni oportunidades de paralelización o caché no aprovechadas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\ui\\ascii-scale.ts::smells": {
+    "hash": "b3f1f4ebcbb427e9fa5cd1a14a27bff19f1d3ee001ab190a255892564b09c129",
+    "result": {
+      "cumple": true,
+      "detalles": "El código cumple con las mejores prácticas de mantenibilidad y principios SOLID. No se detectaron code smells, funciones largas o con demasiadas responsabilidades, duplicación, acoplamiento excesivo ni violaciones de SRP/OCP/LSP/ISP/DIP.",
+      "sugerencia": ""
+    }
+  },
+  "src\\ui\\ascii-scale.ts::security": {
+    "hash": "b3f1f4ebcbb427e9fa5cd1a14a27bff19f1d3ee001ab190a255892564b09c129",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no contiene secretos o credenciales hardcodeadas, vulnerabilidades de inyección ni fallos lógicos que comprometan la integridad o confidencialidad de los datos.",
+      "sugerencia": ""
+    }
+  },
+  "src\\ui\\ascii-scale.ts::performance": {
+    "hash": "b3f1f4ebcbb427e9fa5cd1a14a27bff19f1d3ee001ab190a255892564b09c129",
+    "result": {
+      "cumple": true,
+      "detalles": "El código no contiene operaciones bloqueantes, algoritmos ineficientes, fugas o mal manejo de recursos ni oportunidades de paralelización o caché no aprovechadas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\services\\ollama.service.ts::smells": {
+    "hash": "e12b95b0e69d12441c88aba63d7903eacea116fd18e8d96cc6912283b97ea384",
+    "result": {
+      "cumple": true,
+      "detalles": "",
+      "sugerencia": ""
+    }
+  },
+  "src\\services\\ollama.service.ts::security": {
+    "hash": "e12b95b0e69d12441c88aba63d7903eacea116fd18e8d96cc6912283b97ea384",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no contiene secretos hardcodeados ni vulnerabilidades de inyección conocidas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\services\\ollama.service.ts::performance": {
+    "hash": "e12b95b0e69d12441c88aba63d7903eacea116fd18e8d96cc6912283b97ea384",
+    "result": {
+      "cumple": true,
+      "detalles": "El código no contiene operaciones bloqueantes en rutas críticas, algoritmos ineficientes, fugas o mal manejo de recursos ni oportunidades de paralelización o caché no aprovechadas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\services\\docker.service.ts::smells": {
+    "hash": "29370ded18f1921f421f9bdc8e18a86b02a6dde0bb4ac338d3d5dbebf43b0d3d",
+    "result": {
+      "cumple": false,
+      "detalles": "La función 'ensureOllamaRunning' tiene una complejidad cognitiva alta debido a su lógica condicional extensa y la cantidad de operaciones asincrónicas que realiza. Además, la nomenclatura de algunas variables y funciones podría ser más descriptiva para mejorar la legibilidad.",
+      "sugerencia": "Refactorizar 'ensureOllamaRunning' en varias funciones más pequeñas y específicas, cada una con un solo objetivo. Utilizar nombres de variables y funciones más descriptivos para facilitar el entendimiento del código."
+    }
+  },
+  "src\\services\\docker.service.ts::security": {
+    "hash": "29370ded18f1921f421f9bdc8e18a86b02a6dde0bb4ac338d3d5dbebf43b0d3d",
+    "result": {
+      "cumple": true,
+      "detalles": "No se detectaron fugas de secretos o credenciales hardcodeadas, vulnerabilidades de inyección ni fallos lógicos que comprometan la integridad o confidencialidad de los datos.",
+      "sugerencia": ""
+    }
+  },
+  "src\\services\\docker.service.ts::performance": {
+    "hash": "29370ded18f1921f421f9bdc8e18a86b02a6dde0bb4ac338d3d5dbebf43b0d3d",
+    "result": {
+      "cumple": false,
+      "detalles": "El archivo contiene operaciones bloqueantes síncronas como 'exec' y 'axios.get', que pueden bloquear el hilo principal durante su ejecución, especialmente en rutas críticas. Además, hay bucles costosos en la función 'waitForHealthy'.",
+      "sugerencia": "Reemplaza las operaciones síncronas con sus versiones asíncronas y considera la paralelización de tareas donde sea posible."
+    }
+  },
+  "src\\prompts\\builder.ts::smells": {
+    "hash": "28fda6e60fc5eb40a23ad83aaf98763b9f7d06e4fcbfe072e739dca9360c8794",
+    "result": {
+      "cumple": false,
+      "detalles": "La función buildSystemPrompt es larga y tiene demasiadas responsabilidades, ya que incluye tanto la definición de instrucciones como la generación del prompt. Además, la nomenclatura 'DIMENSION_INSTRUCTIONS' no es muy clara.",
+      "sugerencia": "Divide la lógica en funciones más pequeñas y específicas. Considera usar nombres más descriptivos para las variables."
+    }
+  },
+  "src\\prompts\\builder.ts::security": {
+    "hash": "28fda6e60fc5eb40a23ad83aaf98763b9f7d06e4fcbfe072e739dca9360c8794",
+    "result": {
+      "cumple": false,
+      "detalles": "No se detectaron fugas de secretos o credenciales hardcodeadas, vulnerabilidades de inyección ni fallos lógicos en el código proporcionado.",
+      "sugerencia": "Asegúrate de revisar la validación de entradas y las prácticas de seguridad en tu código para evitar posibles vulnerabilidades."
+    }
+  },
+  "src\\prompts\\builder.ts::performance": {
+    "hash": "28fda6e60fc5eb40a23ad83aaf98763b9f7d06e4fcbfe072e739dca9360c8794",
+    "result": {
+      "cumple": false,
+      "detalles": "El archivo no contiene operaciones bloqueantes en rutas críticas, algoritmos ineficientes, fugas o mal manejo de recursos ni oportunidades de paralelización o caché no aprovechadas.",
+      "sugerencia": "Revisa el código para identificar y optimizar cualquier operación que pueda bloquear la ejecución del programa, como I/O síncrono o loops costosos. Asegúrate también de manejar adecuadamente los recursos y considera la paralelización o el uso de caché donde sea posible."
+    }
+  },
+  "src\\core\\types.ts::smells": {
+    "hash": "dd066e1d4c531cd77ba3254b549ea8d4224e1af93e5cf576f36d9f866a5798d3",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no contiene code smells, nomenclatura poco clara, funciones largas o con demasiadas responsabilidades, duplicación, acoplamiento excesivo ni violaciones de principios SOLID.",
+      "sugerencia": "No se requieren sugerencias adicionales."
+    }
+  },
+  "src\\core\\types.ts::security": {
+    "hash": "dd066e1d4c531cd77ba3254b549ea8d4224e1af93e5cf576f36d9f866a5798d3",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no contiene secretos hardcodeados ni vulnerabilidades conocidas.",
+      "sugerencia": "Continuar con la revisión de otros archivos."
+    }
+  },
+  "src\\core\\types.ts::performance": {
+    "hash": "dd066e1d4c531cd77ba3254b549ea8d4224e1af93e5cf576f36d9f866a5798d3",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no contiene operaciones bloqueantes, algoritmos ineficientes, fugas de recursos ni oportunidades de paralelización o caché no aprovechadas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\scanner.ts::smells": {
+    "hash": "cacd91d2164b4b5db2d7fe4a3490ff4cb04d4463f5b30c35952ac2e234a8a2c6",
+    "result": {
+      "cumple": true,
+      "detalles": "El código no presenta code smells, nomenclatura poco clara, funciones largas o con demasiadas responsabilidades, duplicación, acoplamiento excesivo ni violaciones de principios SOLID. No se encontraron comentarios estilo 'TODO' o 'FIXME'.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\scanner.ts::security": {
+    "hash": "cacd91d2164b4b5db2d7fe4a3490ff4cb04d4463f5b30c35952ac2e234a8a2c6",
+    "result": {
+      "cumple": true,
+      "detalles": "No se detectaron secretos o credenciales hardcodeadas, vulnerabilidades de inyección ni fallos lógicos en el archivo.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\scanner.ts::performance": {
+    "hash": "cacd91d2164b4b5db2d7fe4a3490ff4cb04d4463f5b30c35952ac2e234a8a2c6",
+    "result": {
+      "cumple": true,
+      "detalles": "El código no contiene operaciones bloqueantes en rutas críticas, algoritmos ineficientes, fugas o mal manejo de recursos ni oportunidades de paralelización o caché no aprovechadas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\runner.ts::smells": {
+    "hash": "6a72e41bd614894a326f83bc757ee663905afb833965846f47cba19e113b2798",
+    "result": {
+      "cumple": false,
+      "detalles": "La función 'runAudit' tiene una complejidad cognitiva alta debido a su lógica de procesamiento en paralelo y la gestión del estado. La nomenclatura es clara, pero las funciones son largas y tienen múltiples responsabilidades.",
+      "sugerencia": "Divide la función 'runAudit' en funciones más pequeñas con responsabilidades específicas. Considera usar patrones de diseño como el Command Pattern para mejorar la legibilidad y mantenibilidad del código."
+    }
+  },
+  "src\\core\\runner.ts::security": {
+    "hash": "6a72e41bd614894a326f83bc757ee663905afb833965846f47cba19e113b2798",
+    "result": {
+      "cumple": true,
+      "detalles": "No se detectaron fugas de secretos o credenciales hardcodeadas, vulnerabilidades de inyección ni fallos lógicos que comprometan la integridad o confidencialidad de los datos en el archivo.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\runner.ts::performance": {
+    "hash": "6a72e41bd614894a326f83bc757ee663905afb833965846f47cba19e113b2798",
+    "result": {
+      "cumple": true,
+      "detalles": "El código no contiene operaciones bloqueantes en rutas críticas, algoritmos ineficientes, fugas o mal manejo de recursos y aprovecha paralelización mediante el uso de `p-limit` para limitar la concurrencia. También utiliza un caché (`ChoomCache`) para evitar análisis repetidos.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\language.ts::smells": {
+    "hash": "6474294a5505375eb42f4e8102fcbe54ec9916759e6557954a8168d3589bc300",
+    "result": {
+      "cumple": true,
+      "detalles": "El código cumple con las mejores prácticas de mantenibilidad y principios SOLID. No se detectaron code smells, nomenclatura poco clara, funciones largas o con demasiadas responsabilidades, duplicación, acoplamiento excesivo ni violaciones de SRP/OCP/LSP/ISP/DIP.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\language.ts::security": {
+    "hash": "6474294a5505375eb42f4e8102fcbe54ec9916759e6557954a8168d3589bc300",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no contiene secretos hardcodeados, vulnerabilidades de inyección ni fallos lógicos que comprometan la integridad o confidencialidad de los datos.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\language.ts::performance": {
+    "hash": "6474294a5505375eb42f4e8102fcbe54ec9916759e6557954a8168d3589bc300",
+    "result": {
+      "cumple": true,
+      "detalles": "El código no contiene operaciones bloqueantes en rutas críticas, algoritmos ineficientes, fugas o mal manejo de recursos ni oportunidades de paralelización o caché no aprovechadas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\config.ts::smells": {
+    "hash": "e0c7fdc450eacf8aa711ca2a8188da2ad483cc40be343e234f5acb2fb458065a",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no presenta code smells significativos. Las funciones son cortas y bien definidas, la nomenclatura es clara y coherente, y no hay duplicación o acoplamiento excesivo.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\config.ts::security": {
+    "hash": "e0c7fdc450eacf8aa711ca2a8188da2ad483cc40be343e234f5acb2fb458065a",
+    "result": {
+      "cumple": true,
+      "detalles": "No se detectaron fugas de secretos o credenciales hardcodeadas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\config.ts::performance": {
+    "hash": "e0c7fdc450eacf8aa711ca2a8188da2ad483cc40be343e234f5acb2fb458065a",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no contiene operaciones bloqueantes en rutas críticas, algoritmos ineficientes, fugas o mal manejo de recursos ni oportunidades de paralelización o caché no aprovechadas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\cancellation.ts::smells": {
+    "hash": "919eb8ef1b5b620e6018e42d04b5d29842b8b07a9f220cc1349bf6416d255b83",
+    "result": {
+      "cumple": true,
+      "detalles": "El código cumple con las mejores prácticas de mantenibilidad y principios SOLID. No se detectaron code smells, funciones largas, duplicación excesiva o acoplamiento excesivo. El uso de interfaces explícitas como `Cleanup` mejora la legibilidad del código.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\cancellation.ts::security": {
+    "hash": "919eb8ef1b5b620e6018e42d04b5d29842b8b07a9f220cc1349bf6416d255b83",
+    "result": {
+      "cumple": true,
+      "detalles": "No se detectaron fugas de secretos o credenciales hardcodeadas, vulnerabilidades de inyección ni fallos lógicos que comprometan la integridad o confidencialidad de los datos.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\cancellation.ts::performance": {
+    "hash": "919eb8ef1b5b620e6018e42d04b5d29842b8b07a9f220cc1349bf6416d255b83",
+    "result": {
+      "cumple": true,
+      "detalles": "El código no contiene operaciones bloqueantes en rutas críticas, algoritmos ineficientes, fugas o mal manejo de recursos ni oportunidades de paralelización o caché no aprovechadas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\cache.ts::smells": {
+    "hash": "415b4b5bc2e9978fb96c05815d8ea256c6cb5de251f2775c67645f2552b1f6ff",
+    "result": {
+      "cumple": true,
+      "detalles": "El código cumple con las mejores prácticas en términos de mantenibilidad y principios SOLID. No se detectaron code smells, funciones largas o con demasiadas responsabilidades, duplicación, acoplamiento excesivo ni violaciones de SRP/OCP/LSP/ISP/DIP.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\cache.ts::security": {
+    "hash": "415b4b5bc2e9978fb96c05815d8ea256c6cb5de251f2775c67645f2552b1f6ff",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no contiene secretos hardcodeados ni vulnerabilidades conocidas.",
+      "sugerencia": ""
+    }
+  },
+  "src\\core\\cache.ts::performance": {
+    "hash": "415b4b5bc2e9978fb96c05815d8ea256c6cb5de251f2775c67645f2552b1f6ff",
+    "result": {
+      "cumple": true,
+      "detalles": "El archivo no contiene operaciones bloqueantes en rutas críticas, algoritmos ineficientes, fugas o mal manejo de recursos ni oportunidades de paralelización o caché no aprovechadas.",
+      "sugerencia": ""
+    }
+  }
+}

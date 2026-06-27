@@ -1,0 +1,13 @@
+services:
+  ollama:
+    build: .
+    image: choomba-ollama:latest
+    container_name: choomba-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - choomba-ollama-models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  choomba-ollama-models:

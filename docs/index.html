@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>choom — auditoría de código con IA local</title>
+<meta name="description" content="CLI interactiva para auditar código multi-lenguaje usando modelos de IA locales vía Ollama. 100% local, con caché y aceleración GPU opcional." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+<nav>
+  <div class="container">
+    <a class="brand" href="#main">choom</a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input" />
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Abrir menú de navegación">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </label>
+
+    <div class="nav-links" id="nav-links">
+      <a href="#features">Dimensiones</a>
+      <a href="#demo">Demo</a>
+      <a href="#install">Instalación</a>
+      <a href="https://github.com/">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="hero">
+  <div class="container">
+    <pre class="logo-ascii" role="img" aria-label="Logotipo de choom: las letras CHOOM en bloque, con una mascota ovalada en lugar de la primera O">                                                     ▄▄▄███████▄▄▄
+ ██████╗██╗  ██╗ ██████╗  ██████╗ ███╗   ███╗      ▄███████████████▄
+██╔════╝██║  ██║██╔═══██╗██╔═══██╗████╗ ████║     █████▀▀▀▀▀▀▀▀▀█████
+██║     ███████║██║   ██║██║   ██║██╔████╔██║    ▐████▌ ══ █ ══ ▐████▌
+██║     ██╔══██║██║   ██║██║   ██║██║╚██╔╝██║     █████▄▄▄▄▄▄▄▄▄█████
+╚██████╗██║  ██║╚██████╔╝╚██████╔╝██║ ╚═╝ ██║      ▀███████████████▀
+ ╚═════╝╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚═╝     ╚═╝        ▀▀▀███████▀▀▀</pre>
+    <p class="tagline">Auditoría de código asistida por IA local (Ollama) — 100% privado, sin telemetría, sin enviar tu código a la nube.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#install">npm install -g choomba-audit</a>
+      <a class="btn btn-ghost" href="#demo">Ver demo</a>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="container">
+    <h2>Dimensiones de análisis</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Code Smells, SOLID y Mantenibilidad</h3>
+        <p>Complejidad cognitiva, nomenclatura, funciones largas, legibilidad, principios de diseño arquitectónico y comentarios pendientes (TODO/FIXME) como deuda técnica.</p>
+      </div>
+      <div class="card">
+        <h3>Seguridad y Buenas Prácticas</h3>
+        <p>Fugas de secretos o credenciales hardcodeadas, vulnerabilidades de inyección y fallos lógicos que comprometan la integridad de los datos.</p>
+      </div>
+      <div class="card">
+        <h3>Optimización de Rendimiento</h3>
+        <p>Operaciones bloqueantes, algoritmos ineficientes y mal manejo de recursos (memoria, conexiones, file handles).</p>
+      </div>
+    </div>
+
+    <div class="lang-pills" aria-label="Lenguajes soportados">
+      <span class="pill">.ts</span>
+      <span class="pill">.tsx</span>
+      <span class="pill">.js</span>
+      <span class="pill">.jsx</span>
+      <span class="pill">.py</span>
+      <span class="pill">.go</span>
+      <span class="pill">.java</span>
+      <span class="pill">.rb</span>
+      <span class="pill">.php</span>
+      <span class="pill">.cs</span>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="container">
+    <h2>Cómo se ve</h2>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">choom — auditoría en curso</span>
+      </div>
+      <pre tabindex="0"><span class="t-blue">?</span> Dimensiones de análisis:
+<span class="t-ok">◉</span> Code Smells, SOLID y Mantenibilidad
+<span class="t-ok">◉</span> Seguridad y Buenas Prácticas
+<span class="t-dim">◯</span> Optimización de Rendimiento
+
+<span class="t-dim">12 archivo(s) encontrados.</span>
+
+<span class="t-purple">[══ █ ══]</span> <span class="t-blue">Auditando</span> <span class="t-purple">████████████░░░░░░░░</span> 62% | 15/24 | ETA: 8s | <span class="t-dim">✗ src/services/auth.service.ts [security]</span>
+
+<span class="t-blue">┌────────────────────────────┬──────────────────┬──────────┬──────────────────────────────────────────────┐</span>
+<span class="t-blue">│</span><span class="t-accent t-bold"> Archivo                    </span><span class="t-blue">│</span><span class="t-accent t-bold"> Dimensión        </span><span class="t-blue">│</span><span class="t-accent t-bold"> Estado   </span><span class="t-blue">│</span><span class="t-accent t-bold"> Detalle                                      </span><span class="t-blue">│</span>
+<span class="t-blue">├────────────────────────────┼──────────────────┼──────────┼──────────────────────────────────────────────┤</span>
+<span class="t-blue">│</span><span class="t-dim"> src/services/auth.service… </span><span class="t-blue">│</span><span class="t-dim"> security         </span><span class="t-blue">│</span><span class="t-fail"> ✗ FALLO  </span><span class="t-blue">│</span><span class="t-purple"> Token hardcodeado en el código fuente.       </span><span class="t-blue">│</span>
+<span class="t-blue">│</span>                            <span class="t-blue">│</span>                  <span class="t-blue">│</span>          <span class="t-blue">│</span><span class="t-dim"> → Mover a variables de entorno.              </span><span class="t-blue">│</span>
+<span class="t-blue">└────────────────────────────┴──────────────────┴──────────┴──────────────────────────────────────────────┘</span>
+
+<span class="t-blue">╭─────────────── RESUMEN DE AUDITORÍA ────────────────╮</span>
+<span class="t-blue">│</span>                                                     <span class="t-blue">│</span>
+<span class="t-blue">│</span>   <span class="t-ok">✓ OK</span> 21   <span class="t-fail">✗ Fallos</span> 3   <span class="t-dim">△ Errores</span> 0   <span class="t-accent">» Caché</span> 18   <span class="t-blue">│</span>
+<span class="t-blue">│</span>                                                     <span class="t-blue">│</span>
+<span class="t-blue">╰─────────────────────────────────────────────────────╯</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="container">
+    <h2>Instalación y uso</h2>
+    <pre class="codeblock" tabindex="0"># requiere Docker corriendo
+npm install -g choomba-audit
+
+# desde el directorio de tu proyecto
+choom</pre>
+    <p class="install-note">
+      La primera vez, <code>choom</code> levanta automáticamente un contenedor Ollama (con GPU si está disponible),
+      descarga el modelo <code>qwen2.5-coder:7b</code>, y te deja elegir directorio y dimensiones a auditar.
+      Los resultados se cachean por archivo (hash SHA-256) en <code>.choom-cache.json</code> — re-auditar código sin cambios es instantáneo.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    choomba-audit — auditoría de código local, sin nube, sin telemetría.
+  </div>
+</footer>
+
+</body>
+</html>
